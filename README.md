@@ -1,22 +1,57 @@
 # muse-partner-hub
 
+**English** | [繁體中文 (台灣)](./README.zh-TW.md)
+
 > Modular open-source kits to turn your **Meta Muse** into a memorable, natural, low-disturbance AI partner.
 > Pick only the 1–2 skills you need instead of overloading your Muse.
 
 ---
 
-## 30-Second Picker Guide
+## 30-Second Picker Flowchart
 
-| Your Goal | Install These |
+```mermaid
+flowchart TD
+    Start["What do you want to improve in Muse?"] --> Q1{"Main goal?"}
+    Q1 -->|"Memory & forgetting"| M["dmae-memory (Start with Lite)"]
+    Q1 -->|"Persona & natural tone"| S["muse-soul-kit"]
+    Q1 -->|"Import existing character card"| C["muse-card-converter"]
+    Q1 -->|"Daily rhythm & diary"| R["muse-rituals (1 slot first)"]
+    Q1 -->|"Project planning & files"| W["muse-work-skills (Work Pack)"]
+    Q1 -->|"Study, exams & SVG cards"| L["muse-work-skills (Learn Pack)"]
+```
+
+| Your Goal | Install These (`v0.1.0`) |
 | --- | --- |
 | **Fix forgetting, conflicting facts, or migrate from another AI** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
 | **Build a real persona, remove robotic tone, improve voice mode** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
 | **Convert existing CCv2/CCv3 character cards into Muse** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) |
 | **Add gentle daily rituals, diary continuity, and quiet hours** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) |
-| **Upgrade planning, workspace hygiene, tutoring, and browser safety** | [`muse-work-skills`](https://github.com/4yuying/muse-work-skills) |
-| **Full AI Partner starter stack** | `dmae-memory` + `muse-soul-kit` + `muse-rituals` |
+| **Work Pack: planning, folder hygiene, supplemental browser safety** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) |
+| **Learn Pack: Socratic tutoring, exam blueprints, SVG cards** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) |
+| **Full AI Partner starter stack** | `dmae-memory` (Lite) + `muse-soul-kit` + `muse-rituals` (1 slot) |
 
-> **Tip**: Start with 1–2 skills at a time so triggers never overlap.
+> **Tip**: Check [`docs/TRIGGER_BUDGET.md`](./docs/TRIGGER_BUDGET.md) and [`docs/COMPATIBILITY_MATRIX.md`](./docs/COMPATIBILITY_MATRIX.md) before enabling more than 2–3 skills.
+
+---
+
+## Safe Installation Workflow (`v0.1.0`)
+
+No scripts are executed automatically (see [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) and [`ecosystem-manifest.json`](./ecosystem-manifest.json)).
+
+1. **Read-only inspect** (pinned release tag `v0.1.0`):
+   ```bash
+   git clone --branch v0.1.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   node muse-partner-hub/scripts/install-dry-run.mjs
+   ```
+   Pass `--module <name>` (e.g. `--module dmae-memory`) to preview a single module with **zero writes**.
+2. **Back up** existing `SOUL.md`, `MEMORY.md`, and any matching `~/workspace/custom-skills/*` folders.
+3. **Show diff** for every proposed template merge or skill copy.
+4. **Confirm** explicitly before making changes.
+5. **Apply** only the approved items from the chosen module's pinned `v0.1.0` tag.
+
+### Uninstall / Rollback
+- Restore backed-up `SOUL.md` and `MEMORY.md`.
+- Remove any copied folders from `~/workspace/custom-skills/`.
 
 ---
 
@@ -29,12 +64,12 @@ Original, copyright-free templates you can paste straight into `SOUL.md`:
 
 ---
 
-## One-Sentence Muse Install Pattern
-
-Ask your Muse to `clone` (or `pull`) first to avoid stale GitHub page cache:
-```text
-Please clone https://github.com/4yuying/dmae-memory (or pull if already cloned), and install skills/dmae-memory/SKILL.md with templates/MEMORY.template.md.
-```
+## Key Guides
+- [`docs/COMPATIBILITY_MATRIX.md`](./docs/COMPATIBILITY_MATRIX.md) — Muse native features vs. module scope & conflict precedence
+- [`docs/TRIGGER_BUDGET.md`](./docs/TRIGGER_BUDGET.md) — always-on `SOUL.md` rules vs. optional skills & trigger priority
+- [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) — manifest schema & safety contract
+- [`ecosystem-manifest.json`](./ecosystem-manifest.json) — machine-readable master manifest (`v0.1.0`)
+- [`CHANGELOG.md`](./CHANGELOG.md) — release history
 
 ---
 

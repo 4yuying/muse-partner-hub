@@ -2,7 +2,7 @@
 /**
  * audit-skills — Lightweight validator for Agent Skills across sibling repos.
  * Checks YAML frontmatter, kebab-case name matching folder name, description length,
- * line count (< 500), and unexpected README.md inside skill folders.
+ * line count (< 500), unexpected README.md inside skill folders, and 'When NOT to use' section.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -70,9 +70,14 @@ for (const repo of REPOS) {
     if (!fmDesc || fmDesc.length < 20) {
       console.error(`FAIL [${repo}/${entry.name}]: missing or too-short description`);
       errors++;
-    } else {
-      console.log(`PASS [${repo}/${entry.name}] (${lines.length} lines, desc ${fmDesc.length} chars)`);
+      continue;
     }
+    if (!/^##\s+When NOT to use\b/im.test(raw)) {
+      console.error(`FAIL [${repo}/${entry.name}]: missing '## When NOT to use' section`);
+      errors++;
+      continue;
+    }
+    console.log(`PASS [${repo}/${entry.name}] (${lines.length} lines, desc ${fmDesc.length} chars)`);
   }
 }
 

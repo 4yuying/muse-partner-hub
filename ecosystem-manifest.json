@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "0.1.0",
+  "autoExecuteScripts": false,
+  "modules": [
+    {
+      "name": "dmae-memory",
+      "repo": "https://github.com/4yuying/dmae-memory",
+      "tag": "v0.1.0",
+      "category": "core",
+      "skills": [
+        { "name": "dmae-memory", "source": "skills/dmae-memory/SKILL.md", "target": "~/workspace/custom-skills/dmae-memory/SKILL.md", "required": true },
+        { "name": "open-loops", "source": "skills/open-loops/SKILL.md", "target": "~/workspace/custom-skills/open-loops/SKILL.md", "required": false },
+        { "name": "facts-review", "source": "skills/facts-review/SKILL.md", "target": "~/workspace/custom-skills/facts-review/SKILL.md", "required": false },
+        { "name": "migrate-memory", "source": "skills/migrate-memory/SKILL.md", "target": "~/workspace/custom-skills/migrate-memory/SKILL.md", "required": false },
+        { "name": "context-compaction", "source": "skills/context-compaction/SKILL.md", "target": "~/workspace/custom-skills/context-compaction/SKILL.md", "required": false }
+      ],
+      "templates": [
+        { "source": "templates/MEMORY.lite.md", "target": "MEMORY.md", "action": "merge-with-backup", "note": "Recommended starter" },
+        { "source": "templates/MEMORY.template.md", "target": "MEMORY.md", "action": "merge-with-backup", "note": "Full schema for 50+ entries" }
+      ],
+      "scripts": ["dmae-lite/validate-memory.mjs", "dmae-lite/dmae.mjs", "dmae-lite/sim.mjs", "dmae-lite/conflict-score.mjs"]
+    },
+    {
+      "name": "muse-soul-kit",
+      "repo": "https://github.com/4yuying/muse-soul-kit",
+      "tag": "v0.1.0",
+      "category": "core",
+      "skills": [
+        { "name": "role-builder", "source": "skills/role-builder/SKILL.md", "target": "~/workspace/custom-skills/role-builder/SKILL.md", "required": false },
+        { "name": "anti-ai-tone", "source": "skills/anti-ai-tone/SKILL.md", "target": "~/workspace/custom-skills/anti-ai-tone/SKILL.md", "required": false, "note": "Optional; prefer SOUL.md" },
+        { "name": "action-gate", "source": "skills/action-gate/SKILL.md", "target": "~/workspace/custom-skills/action-gate/SKILL.md", "required": false, "note": "Optional; prefer SOUL.md" }
+      ],
+      "templates": [
+        { "source": "templates/SOUL.template.md", "target": "SOUL.md", "action": "merge-with-backup" },
+        { "source": "templates/TONE_RULES.md", "target": "SOUL.md", "action": "append-bottom" },
+        { "source": "templates/MODES.md", "target": "SOUL.md", "action": "optional-merge" },
+        { "source": "templates/VOICE_STYLE.md", "target": "SOUL.md", "action": "optional-merge" },
+        { "source": "styles/01_default.md .. 05_sweet.md", "target": "SOUL.md", "action": "pick-one" }
+      ],
+      "scripts": []
+    },
+    {
+      "name": "muse-rituals",
+      "repo": "https://github.com/4yuying/muse-rituals",
+      "tag": "v0.1.0",
+      "category": "optional",
+      "skills": [
+        { "name": "daily-rituals", "source": "skills/daily-rituals/SKILL.md", "target": "~/workspace/custom-skills/daily-rituals/SKILL.md", "required": false },
+        { "name": "partner-diary", "source": "skills/partner-diary/SKILL.md", "target": "~/workspace/custom-skills/partner-diary/SKILL.md", "required": false },
+        { "name": "relationship-care", "source": "skills/relationship-care/SKILL.md", "target": "~/workspace/custom-skills/relationship-care/SKILL.md", "required": false, "note": "Optional; prefer SOUL.md" }
+      ],
+      "templates": [
+        { "source": "templates/PROACTIVE_POLICY.md", "target": "SOUL.md", "action": "optional-merge" },
+        { "source": "templates/SOCIAL_SILENCE.md", "target": "SOUL.md", "action": "optional-merge" }
+      ],
+      "scripts": ["helpers/event-claim.mjs"]
+    },
+    {
+      "name": "muse-card-converter",
+      "repo": "https://github.com/4yuying/muse-card-converter",
+      "tag": "v0.1.0",
+      "category": "optional",
+      "skills": [],
+      "templates": [
+        { "source": "convert.mjs output", "target": "out/SOUL.md & out/MEMORY.md", "action": "review-warnings-and-diff" }
+      ],
+      "scripts": ["convert.mjs"]
+    },
+    {
+      "name": "muse-work-skills",
+      "repo": "https://github.com/4yuying/muse-work-skills",
+      "tag": "v0.1.0",
+      "category": "optional",
+      "skills": [
+        { "name": "plan-mode", "pack": "work", "source": "skills/plan-mode/SKILL.md", "target": "~/workspace/custom-skills/plan-mode/SKILL.md", "required": false },
+        { "name": "work-hygiene", "pack": "work", "source": "skills/work-hygiene/SKILL.md", "target": "~/workspace/custom-skills/work-hygiene/SKILL.md", "required": false },
+        { "name": "browser-safety", "pack": "work", "source": "skills/browser-safety/SKILL.md", "target": "~/workspace/custom-skills/browser-safety/SKILL.md", "required": false },
+        { "name": "learn-tutor", "pack": "learn", "source": "skills/learn-tutor/SKILL.md", "target": "~/workspace/custom-skills/learn-tutor/SKILL.md", "required": false },
+        { "name": "exam-blueprint", "pack": "learn", "source": "skills/exam-blueprint/SKILL.md", "target": "~/workspace/custom-skills/exam-blueprint/SKILL.md", "required": false },
+        { "name": "diagram-cards", "pack": "learn", "source": "skills/diagram-cards/SKILL.md", "target": "~/workspace/custom-skills/diagram-cards/SKILL.md", "required": false }
+      ],
+      "templates": [],
+      "scripts": []
+    }
+  ]
+}
