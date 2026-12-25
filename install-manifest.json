@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "module": "muse-partner-hub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "autoExecuteScripts": false,
   "skills": [],
   "modifiedFiles": [],
@@ -10,6 +10,11 @@
       "path": "scripts/audit-skills.mjs",
       "autoExecuted": false,
       "purpose": "Manual read-only validator for SKILL.md frontmatter, kebab-case naming, line limits, and 'When NOT to use' sections."
+    },
+    {
+      "path": "scripts/check-manifests.mjs",
+      "autoExecuted": false,
+      "purpose": "Manual consistency checker comparing ecosystem-manifest.json against each module's install-manifest.json and files on disk."
     },
     {
       "path": "scripts/install-dry-run.mjs",

@@ -1,9 +1,11 @@
 # muse-partner-hub
 
-**English** | [繁體中文 (台灣)](./README.zh-TW.md)
+**English** | [繁體中文 (台灣)](./README.zh-TW.md) | [日本語](./README.ja.md)
 
 > Modular open-source kits to turn your **Meta Muse** into a memorable, natural, low-disturbance AI partner.
 > Pick only the 1–2 skills you need instead of overloading your Muse.
+>
+> **New here?** Start with the 3 real-world walkthroughs in [`docs/EXAMPLES.md`](./docs/EXAMPLES.md) (zh-TW).
 
 ---
 
@@ -20,7 +22,7 @@ flowchart TD
     Q1 -->|"Study, exams & SVG cards"| L["muse-work-skills (Learn Pack)"]
 ```
 
-| Your Goal | Install These (`v0.1.0`) |
+| Your Goal | Install These (`v0.1.1`) |
 | --- | --- |
 | **Fix forgetting, conflicting facts, or migrate from another AI** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
 | **Build a real persona, remove robotic tone, improve voice mode** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
@@ -34,20 +36,20 @@ flowchart TD
 
 ---
 
-## Safe Installation Workflow (`v0.1.0`)
+## Safe Installation Workflow (`v0.1.1`)
 
 No scripts are executed automatically (see [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) and [`ecosystem-manifest.json`](./ecosystem-manifest.json)).
 
-1. **Read-only inspect** (pinned release tag `v0.1.0`):
+1. **Read-only inspect** (pinned release tag `v0.1.1`):
    ```bash
-   git clone --branch v0.1.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   git clone --branch v0.1.1 --depth 1 https://github.com/4yuying/muse-partner-hub.git
    node muse-partner-hub/scripts/install-dry-run.mjs
    ```
    Pass `--module <name>` (e.g. `--module dmae-memory`) to preview a single module with **zero writes**.
 2. **Back up** existing `SOUL.md`, `MEMORY.md`, and any matching `~/workspace/custom-skills/*` folders.
 3. **Show diff** for every proposed template merge or skill copy.
 4. **Confirm** explicitly before making changes.
-5. **Apply** only the approved items from the chosen module's pinned `v0.1.0` tag.
+5. **Apply** only the approved items from the chosen module's pinned `v0.1.1` tag.
 
 ### Uninstall / Rollback
 - Restore backed-up `SOUL.md` and `MEMORY.md`.
@@ -65,10 +67,11 @@ Original, copyright-free templates you can paste straight into `SOUL.md`:
 ---
 
 ## Key Guides
+- [`docs/EXAMPLES.md`](./docs/EXAMPLES.md) — 3 real-world onboarding scenarios (zh-TW)
 - [`docs/COMPATIBILITY_MATRIX.md`](./docs/COMPATIBILITY_MATRIX.md) — Muse native features vs. module scope & conflict precedence
 - [`docs/TRIGGER_BUDGET.md`](./docs/TRIGGER_BUDGET.md) — always-on `SOUL.md` rules vs. optional skills & trigger priority
 - [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) — manifest schema & safety contract
-- [`ecosystem-manifest.json`](./ecosystem-manifest.json) — machine-readable master manifest (`v0.1.0`)
+- [`ecosystem-manifest.json`](./ecosystem-manifest.json) — machine-readable master manifest (`v0.1.1`)
 - [`CHANGELOG.md`](./CHANGELOG.md) — release history
 
 ---
@@ -103,6 +106,7 @@ Generalized from open-source architectures across **Cyrene-Agent** (`Playa-Cyren
 Run the built-in auditor to verify every `SKILL.md` across all sibling modules:
 ```bash
 node scripts/audit-skills.mjs
+node scripts/check-manifests.mjs
 ```
 
 ## Disclaimer

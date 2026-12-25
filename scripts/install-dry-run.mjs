@@ -42,8 +42,17 @@ for (const mod of selected) {
   }
   if (mod.templates.length) {
     console.log("  4. Templates:");
+    const pickOneTargets = new Map();
     for (const t of mod.templates) {
-      console.log(`     - ${t.action.toUpperCase()} ${t.source} -> ${t.target}`);
+      if (t.action === "pick-one") {
+        if (!pickOneTargets.has(t.target)) pickOneTargets.set(t.target, []);
+        pickOneTargets.get(t.target).push(t.source);
+      } else {
+        console.log(`     - ${t.action.toUpperCase()} ${t.source} -> ${t.target}`);
+      }
+    }
+    for (const [target, sources] of pickOneTargets.entries()) {
+      console.log(`     - PICK-ONE (choose exactly ONE, do NOT merge multiple) -> ${target}: ${sources.join(" | ")}`);
     }
   }
   if (mod.scripts.length) {

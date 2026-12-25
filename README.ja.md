@@ -1,0 +1,62 @@
+# muse-partner-hub
+
+[English](./README.md) | [繁體中文 (台灣)](./README.zh-TW.md) | **日本語**
+
+> **Meta Muse** を「忘れにくく、自然で、邪魔にならない」AI パートナーに育てるためのモジュール式オープンソースキット集。
+> 必要な 1〜2 個のスキルだけを選んで導入できます。
+
+まず実践例を見たい方は [`docs/EXAMPLES.md`](./docs/EXAMPLES.md)（繁体字中国語）もご覧ください。
+
+---
+
+## 30 秒セレクター
+
+```mermaid
+flowchart TD
+    Start["Muse のどこを改善したいですか？"] --> Q1{"主な目的"}
+    Q1 -->|"記憶の保持・矛盾防止"| M["dmae-memory（Lite 推奨）"]
+    Q1 -->|"人格づくり・自然な口調"| S["muse-soul-kit"]
+    Q1 -->|"CCv2/CCv3 キャラカード移行"| C["muse-card-converter"]
+    Q1 -->|"毎日のリズム・日記"| R["muse-rituals（まず 1 枠）"]
+    Q1 -->|"計画・ファイル整理"| W["muse-work-skills（Work Pack）"]
+    Q1 -->|"学習支援・模試・図解"| L["muse-work-skills（Learn Pack）"]
+```
+
+| 目的 | 導入するモジュール（`v0.1.1`） |
+| --- | --- |
+| **物忘れ・矛盾修正・他 AI からの記憶移行** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
+| **自然な人格・ロボット口調の解消・音声スタイル** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
+| **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) |
+| **控えめな朝昼夜リチュアル・パートナー日記** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) |
+| **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) |
+| **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) |
+
+---
+
+## 安全なインストール手順（`v0.1.1`）
+
+スクリプトは自動実行されません（[`ecosystem-manifest.json`](./ecosystem-manifest.json) 参照）。
+
+1. **読み取り専用で確認 & dry-run**:
+   ```bash
+   git clone --branch v0.1.1 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   node muse-partner-hub/scripts/install-dry-run.mjs
+   ```
+   `--module dmae-memory` で単一モジュールのみ確認できます（ファイル書き込みなし）。
+2. **バックアップ**: 既存の `SOUL.md` / `MEMORY.md` / 同名スキルをバックアップ。
+3. **差分確認**してから、4. **承認**し、5. **適用**。
+
+### 検証ツール
+```bash
+node scripts/audit-skills.mjs
+node scripts/check-manifests.mjs
+```
+
+## 関連オープンソースプロジェクト
+[`README.md`](./README.md#related-open-source-projects) の一覧をご参照ください（各リポジトリのライセンスに従います）。
+
+## 免責事項
+本プロジェクトは非公式であり、Meta とは提携・承認・サポート関係にありません。Muse は Meta の製品です。
+
+## ライセンス
+MIT

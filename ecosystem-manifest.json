@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "autoExecuteScripts": false,
   "modules": [
     {
       "name": "dmae-memory",
       "repo": "https://github.com/4yuying/dmae-memory",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "category": "core",
       "skills": [
         { "name": "dmae-memory", "source": "skills/dmae-memory/SKILL.md", "target": "~/workspace/custom-skills/dmae-memory/SKILL.md", "required": true },
@@ -16,15 +16,15 @@
         { "name": "context-compaction", "source": "skills/context-compaction/SKILL.md", "target": "~/workspace/custom-skills/context-compaction/SKILL.md", "required": false }
       ],
       "templates": [
-        { "source": "templates/MEMORY.lite.md", "target": "MEMORY.md", "action": "merge-with-backup", "note": "Recommended starter" },
-        { "source": "templates/MEMORY.template.md", "target": "MEMORY.md", "action": "merge-with-backup", "note": "Full schema for 50+ entries" }
+        { "source": "templates/MEMORY.lite.md", "target": "MEMORY.md", "action": "pick-one", "note": "Choose ONE: Lite (starter) OR Full — do NOT merge both" },
+        { "source": "templates/MEMORY.template.md", "target": "MEMORY.md", "action": "pick-one", "note": "Choose ONE: Full (50+ entries) OR Lite — do NOT merge both" }
       ],
       "scripts": ["dmae-lite/validate-memory.mjs", "dmae-lite/dmae.mjs", "dmae-lite/sim.mjs", "dmae-lite/conflict-score.mjs"]
     },
     {
       "name": "muse-soul-kit",
       "repo": "https://github.com/4yuying/muse-soul-kit",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "category": "core",
       "skills": [
         { "name": "role-builder", "source": "skills/role-builder/SKILL.md", "target": "~/workspace/custom-skills/role-builder/SKILL.md", "required": false },
@@ -43,7 +43,7 @@
     {
       "name": "muse-rituals",
       "repo": "https://github.com/4yuying/muse-rituals",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "category": "optional",
       "skills": [
         { "name": "daily-rituals", "source": "skills/daily-rituals/SKILL.md", "target": "~/workspace/custom-skills/daily-rituals/SKILL.md", "required": false },
@@ -59,7 +59,7 @@
     {
       "name": "muse-card-converter",
       "repo": "https://github.com/4yuying/muse-card-converter",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "category": "optional",
       "skills": [],
       "templates": [
@@ -70,7 +70,7 @@
     {
       "name": "muse-work-skills",
       "repo": "https://github.com/4yuying/muse-work-skills",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "category": "optional",
       "skills": [
         { "name": "plan-mode", "pack": "work", "source": "skills/plan-mode/SKILL.md", "target": "~/workspace/custom-skills/plan-mode/SKILL.md", "required": false },
