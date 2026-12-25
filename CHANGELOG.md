@@ -2,6 +2,15 @@
 
 All notable changes to `muse-partner-hub` are documented in this file.
 
+## [0.3.0] - 2026-12-25
+
+### Added
+- Updated `ecosystem-manifest.json`, READMEs, and CI for **19 skills** across 7 repos:
+  - `dmae-memory` `v0.3.0` (`sleep-consolidation` `T0 -> T1 -> T2` gate + `SCALING_WITH_QMD.md`)
+  - `muse-soul-kit` `v0.3.0` (`SOUL_ANCHOR.md` 5-line re-anchor card)
+  - `muse-partner-eval` `v0.2.0` (`longmem-addendum.md` 5 bonus LongMemEval scenarios)
+- Release checksums published as `SHA256SUMS.txt` on the `v0.3.0` GitHub Release.
+
 ## [0.2.0] - 2026-12-25
 
 ### Added

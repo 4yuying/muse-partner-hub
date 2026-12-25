@@ -25,26 +25,26 @@ flowchart TD
 
 | Your Goal | Install These |
 | --- | --- |
-| **Fix forgetting, conflicting facts, Reflect mental models, or migrate** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.2.0`) |
-| **Build a real persona, voice calibration, remove robotic tone** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.2.0`) |
+| **Fix forgetting, Reflect, sleep consolidation, or qmd scaling** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.3.0`) |
+| **Build a real persona, voice calibration, 5-line re-anchor card** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.3.0`) |
 | **Convert existing CCv2/CCv3 character cards into Muse** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) (`v0.1.1`) |
 | **Add gentle daily rituals, diary continuity, and Attention Gate** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) (`v0.2.0`) |
 | **Work Pack: planning, folder hygiene, supplemental browser safety** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) (`v0.1.1`) |
 | **Learn Pack: Socratic tutoring, exam blueprints, SVG cards** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) (`v0.1.1`) |
-| **Score Before vs. After across 20 real scenarios** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.1.0`) |
+| **Score Before vs. After (20 core + 5 LongMemEval bonus)** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.2.0`) |
 | **Full AI Partner starter stack** | `dmae-memory` (Lite) + `muse-soul-kit` + `muse-rituals` (1 slot) |
 
 > **Tip**: Check [`docs/TRIGGER_BUDGET.md`](./docs/TRIGGER_BUDGET.md) and [`docs/COMPATIBILITY_MATRIX.md`](./docs/COMPATIBILITY_MATRIX.md) before enabling more than 2–3 skills.
 
 ---
 
-## Safe Installation Workflow (`v0.2.0`)
+## Safe Installation Workflow (`v0.3.0`)
 
 No scripts are executed automatically (see [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) and [`ecosystem-manifest.json`](./ecosystem-manifest.json)).
 
-1. **Read-only inspect** (pinned release tag `v0.2.0`):
+1. **Read-only inspect** (pinned release tag `v0.3.0`):
    ```bash
-   git clone --branch v0.2.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   git clone --branch v0.3.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
    node muse-partner-hub/scripts/install-dry-run.mjs
    ```
    Pass `--module <name>` (e.g. `--module dmae-memory`) to preview a single module with **zero writes**.
@@ -73,7 +73,7 @@ Original, copyright-free templates you can paste straight into `SOUL.md`:
 - [`docs/COMPATIBILITY_MATRIX.md`](./docs/COMPATIBILITY_MATRIX.md) — Muse native features vs. module scope & conflict precedence
 - [`docs/TRIGGER_BUDGET.md`](./docs/TRIGGER_BUDGET.md) — always-on `SOUL.md` rules vs. optional skills & trigger priority
 - [`docs/INSTALL_MANIFEST_SCHEMA.md`](./docs/INSTALL_MANIFEST_SCHEMA.md) — manifest schema & safety contract
-- [`ecosystem-manifest.json`](./ecosystem-manifest.json) — machine-readable master manifest (`v0.2.0`)
+- [`ecosystem-manifest.json`](./ecosystem-manifest.json) — machine-readable master manifest (`v0.3.0`)
 - [`CHANGELOG.md`](./CHANGELOG.md) — release history
 
 ---

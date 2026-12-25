@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "autoExecuteScripts": false,
   "modules": [
     {
       "name": "dmae-memory",
       "repo": "https://github.com/4yuying/dmae-memory",
-      "version": "0.2.0",
-      "tag": "v0.2.0",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
       "category": "core",
       "skills": [
         { "name": "dmae-memory", "source": "skills/dmae-memory/SKILL.md", "target": "~/workspace/custom-skills/dmae-memory/SKILL.md", "required": true },
@@ -15,7 +15,8 @@
         { "name": "facts-review", "source": "skills/facts-review/SKILL.md", "target": "~/workspace/custom-skills/facts-review/SKILL.md", "required": false },
         { "name": "migrate-memory", "source": "skills/migrate-memory/SKILL.md", "target": "~/workspace/custom-skills/migrate-memory/SKILL.md", "required": false },
         { "name": "context-compaction", "source": "skills/context-compaction/SKILL.md", "target": "~/workspace/custom-skills/context-compaction/SKILL.md", "required": false },
-        { "name": "memory-reflect", "source": "skills/memory-reflect/SKILL.md", "target": "~/workspace/custom-skills/memory-reflect/SKILL.md", "required": false }
+        { "name": "memory-reflect", "source": "skills/memory-reflect/SKILL.md", "target": "~/workspace/custom-skills/memory-reflect/SKILL.md", "required": false },
+        { "name": "sleep-consolidation", "source": "skills/sleep-consolidation/SKILL.md", "target": "~/workspace/custom-skills/sleep-consolidation/SKILL.md", "required": false }
       ],
       "templates": [
         { "source": "templates/MEMORY.lite.md", "target": "MEMORY.md", "action": "pick-one", "note": "Choose ONE: Lite (starter) OR Full — do NOT merge both" },
@@ -26,8 +27,8 @@
     {
       "name": "muse-soul-kit",
       "repo": "https://github.com/4yuying/muse-soul-kit",
-      "version": "0.2.0",
-      "tag": "v0.2.0",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
       "category": "core",
       "skills": [
         { "name": "role-builder", "source": "skills/role-builder/SKILL.md", "target": "~/workspace/custom-skills/role-builder/SKILL.md", "required": false },
@@ -38,6 +39,7 @@
         { "source": "templates/SOUL.template.md", "target": "SOUL.md", "action": "merge-with-backup" },
         { "source": "templates/TONE_RULES.md", "target": "SOUL.md", "action": "append-bottom" },
         { "source": "templates/VOICE_CALIBRATION.md", "target": "SOUL.md", "action": "optional-merge" },
+        { "source": "templates/SOUL_ANCHOR.md", "target": "in-chat re-anchor (30+ turns)", "action": "manual-paste" },
         { "source": "templates/MODES.md", "target": "SOUL.md", "action": "optional-merge" },
         { "source": "templates/VOICE_STYLE.md", "target": "SOUL.md", "action": "optional-merge" },
         { "source": "styles/01_default.md .. 05_sweet.md", "target": "SOUL.md", "action": "pick-one" }
@@ -94,12 +96,13 @@
     {
       "name": "muse-partner-eval",
       "repo": "https://github.com/4yuying/muse-partner-eval",
-      "version": "0.1.0",
-      "tag": "v0.1.0",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "category": "optional",
       "skills": [],
       "templates": [
-        { "source": "evals/partner-eval-20.md", "target": "read-only self-audit", "action": "manual-run" }
+        { "source": "evals/partner-eval-20.md", "target": "read-only self-audit", "action": "manual-run" },
+        { "source": "evals/longmem-addendum.md", "target": "bonus multi-session & abstention test", "action": "manual-run" }
       ],
       "scripts": ["scripts/score-eval.mjs"]
     }

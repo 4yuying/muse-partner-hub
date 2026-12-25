@@ -25,23 +25,23 @@ flowchart TD
 
 | 目的 | 導入するモジュール |
 | --- | --- |
-| **物忘れ・Reflect・他 AI からの記憶移行** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.2.0`) |
-| **自然な人格・音声スタイル・声の調整** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.2.0`) |
+| **物忘れ・Reflect・sleep 統合・qmd 検索** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.3.0`) |
+| **自然な人格・声の調整・5 行再アンカー** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.3.0`) |
 | **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) (`v0.1.1`) |
 | **控えめな朝昼夜リチュアル・Attention Gate** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) (`v0.2.0`) |
 | **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) (`v0.1.1`) |
 | **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) (`v0.1.1`) |
-| **20 問 Before / After セルフ診断** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.1.0`) |
+| **20 問診断 ＋ LongMemEval 追加 5 問** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.2.0`) |
 
 ---
 
-## 安全なインストール手順（`v0.2.0`）
+## 安全なインストール手順（`v0.3.0`）
 
 スクリプトは自動実行されません（[`ecosystem-manifest.json`](./ecosystem-manifest.json) 参照）。
 
 1. **読み取り専用で確認 & dry-run**:
    ```bash
-   git clone --branch v0.2.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   git clone --branch v0.3.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
    node muse-partner-hub/scripts/install-dry-run.mjs
    ```
    `--module dmae-memory` で単一モジュールのみ確認できます（ファイル書き込みなし）。

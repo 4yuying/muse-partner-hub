@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run skill auditor (all 18 skills)
+      - name: Run skill auditor (all 19 skills)
         run: node muse-partner-hub/scripts/audit-skills.mjs
       - name: Check manifest consistency across all 7 repos
         run: node muse-partner-hub/scripts/check-manifests.mjs
