@@ -9,6 +9,20 @@
 
 ---
 
+## エコシステム全体図（7 リポジトリ）
+
+```mermaid
+flowchart LR
+    Hub["muse-partner-hub<br/>案内 / Manifest / CI"] --> Mem["dmae-memory<br/>記憶・Reflect・T0->T1->T2"]
+    Hub --> Soul["muse-soul-kit<br/>SOUL・口調・5 行アンカー"]
+    Hub --> Card["muse-card-converter<br/>CCv2/CCv3 変換"]
+    Hub --> Rit["muse-rituals<br/>リチュアル・日記・Attention Gate"]
+    Hub --> Work["muse-work-skills<br/>Work / Learn パック"]
+    Hub --> Eval["muse-partner-eval<br/>20+5 評価テスト"]
+```
+
+---
+
 ## 30 秒セレクター
 
 ```mermaid
@@ -25,23 +39,23 @@ flowchart TD
 
 | 目的 | 導入するモジュール |
 | --- | --- |
-| **物忘れ・Reflect・sleep 統合・qmd 検索** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.3.0`) |
-| **自然な人格・声の調整・5 行再アンカー** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.3.0`) |
-| **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) (`v0.1.1`) |
-| **控えめな朝昼夜リチュアル・Attention Gate** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) (`v0.2.0`) |
-| **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) (`v0.1.1`) |
-| **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) (`v0.1.1`) |
-| **20 問診断 ＋ LongMemEval 追加 5 問** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.2.0`) |
+| **物忘れ・Reflect・sleep 統合・qmd 検索** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.3.1`) |
+| **自然な人格・声の調整・5 行再アンカー** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.3.1`) |
+| **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) (`v0.1.2`) |
+| **控えめな朝昼夜リチュアル・Attention Gate** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) (`v0.2.1`) |
+| **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) (`v0.1.2`) |
+| **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) (`v0.1.2`) |
+| **20 問診断 ＋ LongMemEval 追加 5 問** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.3.0`) |
 
 ---
 
-## 安全なインストール手順（`v0.3.0`）
+## 安全なインストール手順（`v0.3.1`）
 
 スクリプトは自動実行されません（[`ecosystem-manifest.json`](./ecosystem-manifest.json) 参照）。
 
 1. **読み取り専用で確認 & dry-run**:
    ```bash
-   git clone --branch v0.3.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   git clone --branch v0.3.1 --depth 1 https://github.com/4yuying/muse-partner-hub.git
    node muse-partner-hub/scripts/install-dry-run.mjs
    ```
    `--module dmae-memory` で単一モジュールのみ確認できます（ファイル書き込みなし）。

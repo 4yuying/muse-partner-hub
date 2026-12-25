@@ -2,6 +2,15 @@
 
 All notable changes to `muse-partner-hub` are documented in this file.
 
+## [0.3.1] - 2026-12-25
+
+### Added
+- Ecosystem relationship diagram at the top of `README.md`, `README.zh-TW.md`, and `README.ja.md`.
+- Updated `docs/TRIGGER_BUDGET.md` and `docs/COMPATIBILITY_MATRIX.md` covering `memory-reflect`, `sleep-consolidation`, `ATTENTION_GATE`, `SOUL_ANCHOR`, and `muse-partner-eval`, including `facts-review` vs. `memory-reflect` and `partner-diary` vs. `sleep-consolidation` divisions.
+- Updated `docs/EXAMPLES.md` to current pinned tags and added a 4th scenario using `muse-partner-eval`.
+- Synced `ecosystem-manifest.json` across all 7 repos (`dmae-memory v0.3.1`, `muse-soul-kit v0.3.1`, `muse-rituals v0.2.1`, `muse-partner-eval v0.3.0`, `muse-card-converter v0.1.2`, `muse-work-skills v0.1.2`).
+- Release checksums published as `SHA256SUMS.txt` on the `v0.3.1` GitHub Release.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
