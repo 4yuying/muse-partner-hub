@@ -1,36 +1,36 @@
 # muse-partner-hub
 
 > Modular open-source kits to turn your **Meta Muse** into a memorable, natural, low-disturbance AI partner.
->
-> 模組化 Meta Muse 養成工具總目錄：按需挑選 1–2 個 Skill 安裝，不用一次塞爆你的 Muse。
+> Pick only the 1–2 skills you need instead of overloading your Muse.
 
 ---
 
-## 30-Second Picker Guide（30 秒選配指南）
+## 30-Second Picker Guide
 
 | Your Goal | Install These |
 | --- | --- |
-| 🧠 **Muse 一直忘事、記憶打架、想從別的 AI 搬家** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
-| 🎭 **想捏專屬角色、去掉機器人味、語音模式更自然** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
-| 🃏 **想把現有 CCv3 角色卡搬進 Muse** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) |
-| ☕ **想要自然陪伴節奏、有權沉默、不愛被打擾** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) |
-| 🛠️ **想加強計畫模式、整理檔案、學習輔導、瀏覽器安全** | [`muse-work-skills`](https://github.com/4yuying/muse-work-skills) |
-| ✨ **一次養好完整的 AI Partner** | `dmae-memory` + `muse-soul-kit` + `muse-rituals` |
+| **Fix forgetting, conflicting facts, or migrate from another AI** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
+| **Build a real persona, remove robotic tone, improve voice mode** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
+| **Convert existing CCv2/CCv3 character cards into Muse** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) |
+| **Add gentle daily rituals, diary continuity, and quiet hours** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) |
+| **Upgrade planning, workspace hygiene, tutoring, and browser safety** | [`muse-work-skills`](https://github.com/4yuying/muse-work-skills) |
+| **Full AI Partner starter stack** | `dmae-memory` + `muse-soul-kit` + `muse-rituals` |
 
 > **Tip**: Start with 1–2 skills at a time so triggers never overlap.
 
 ---
 
-## Original Starter Presets（原創通用範例角色）
+## Original Starter Presets
 
-All presets below are original, copyright-free templates you can copy straight into `SOUL.md`:
-- [`presets/calm-tech-partner.md`](./presets/calm-tech-partner.md) — 冷靜俐落的技術搭檔
-- [`presets/warm-life-companion.md`](./presets/warm-life-companion.md) — 溫柔低壓的生活夥伴
-- [`presets/bright-study-buddy.md`](./presets/bright-study-buddy.md) — 元氣自律的學習夥伴
+Original, copyright-free templates you can paste straight into `SOUL.md`:
+- [`presets/calm-tech-partner.md`](./presets/calm-tech-partner.md) — calm, pragmatic engineering partner
+- [`presets/warm-life-companion.md`](./presets/warm-life-companion.md) — gentle, low-pressure everyday companion
+- [`presets/bright-study-buddy.md`](./presets/bright-study-buddy.md) — upbeat, patient study partner
 
 ---
 
 ## One-Sentence Muse Install Pattern
+
 Ask your Muse to `clone` (or `pull`) first to avoid stale GitHub page cache:
 ```text
 Please clone https://github.com/4yuying/dmae-memory (or pull if already cloned), and install skills/dmae-memory/SKILL.md with templates/MEMORY.template.md.
@@ -38,7 +38,7 @@ Please clone https://github.com/4yuying/dmae-memory (or pull if already cloned),
 
 ---
 
-## Related Open-Source Projects（推薦搭配開源專案）
+## Related Open-Source Projects
 
 > External links remain under each repository's own license (`MIT` or `Apache-2.0`).
 
@@ -60,16 +60,20 @@ Please clone https://github.com/4yuying/dmae-memory (or pull if already cloned),
 ---
 
 ## Credits & Origin
+
 Generalized from open-source architectures across **Cyrene-Agent** (`Playa-Cyrene/Cyrene-Agent`, `4yuying/Cyrene-Agent`) and **Project AIRI** (`moeru-ai/airi`).
 
 ## Skill Validation
+
 Run the built-in auditor to verify every `SKILL.md` across all sibling modules:
 ```bash
 node scripts/audit-skills.mjs
 ```
 
 ## Disclaimer
+
 This is an unofficial project. It is not affiliated with, endorsed by, or supported by Meta. Muse is a product of Meta.
 
 ## License
+
 MIT
