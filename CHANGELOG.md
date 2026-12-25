@@ -2,6 +2,15 @@
 
 All notable changes to `muse-partner-hub` are documented in this file.
 
+## [0.2.0] - 2026-12-25
+
+### Added
+- Added [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.1.0`) — 20-scenario self-audit eval suite to measure Before/After partner quality.
+- Updated `ecosystem-manifest.json` and `check-manifests.mjs` to support per-module semantic versions (`dmae-memory`, `muse-soul-kit`, `muse-rituals` at `v0.2.0`; `muse-card-converter`, `muse-work-skills` at `v0.1.1`; `muse-partner-eval` at `v0.1.0`).
+- Updated `audit-skills.mjs` and CI to check all **7 repos** and **18 skills**.
+- Removed the external `Related Open-Source Projects` table from `README.md` / `README.ja.md`.
+- Release checksums published as `SHA256SUMS.txt` on the `v0.2.0` GitHub Release.
+
 ## [0.1.1] - 2026-12-25
 
 ### Fixed

@@ -33,12 +33,16 @@ jobs:
         with:
           repository: 4yuying/muse-work-skills
           path: muse-work-skills
+      - uses: actions/checkout@v4
+        with:
+          repository: 4yuying/muse-partner-eval
+          path: muse-partner-eval
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run skill auditor (all 17 skills)
+      - name: Run skill auditor (all 18 skills)
         run: node muse-partner-hub/scripts/audit-skills.mjs
-      - name: Check manifest consistency across all 6 repos
+      - name: Check manifest consistency across all 7 repos
         run: node muse-partner-hub/scripts/check-manifests.mjs
       - name: Test install-dry-run (full, single module, invalid module)
         run: |

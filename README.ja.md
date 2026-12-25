@@ -20,26 +20,28 @@ flowchart TD
     Q1 -->|"毎日のリズム・日記"| R["muse-rituals（まず 1 枠）"]
     Q1 -->|"計画・ファイル整理"| W["muse-work-skills（Work Pack）"]
     Q1 -->|"学習支援・模試・図解"| L["muse-work-skills（Learn Pack）"]
+    Q1 -->|"変更効果を測定"| E["muse-partner-eval（20 問テスト）"]
 ```
 
-| 目的 | 導入するモジュール（`v0.1.1`） |
+| 目的 | 導入するモジュール |
 | --- | --- |
-| **物忘れ・矛盾修正・他 AI からの記憶移行** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) |
-| **自然な人格・ロボット口調の解消・音声スタイル** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) |
-| **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) |
-| **控えめな朝昼夜リチュアル・パートナー日記** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) |
-| **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) |
-| **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) |
+| **物忘れ・Reflect・他 AI からの記憶移行** | [`dmae-memory`](https://github.com/4yuying/dmae-memory) (`v0.2.0`) |
+| **自然な人格・音声スタイル・声の調整** | [`muse-soul-kit`](https://github.com/4yuying/muse-soul-kit) (`v0.2.0`) |
+| **CCv2/CCv3 キャラカードの変換** | [`muse-card-converter`](https://github.com/4yuying/muse-card-converter) (`v0.1.1`) |
+| **控えめな朝昼夜リチュアル・Attention Gate** | [`muse-rituals`](https://github.com/4yuying/muse-rituals) (`v0.2.0`) |
+| **Work Pack（計画・整理・ブラウザ安全補強）** | [`muse-work-skills` (Work Pack)](https://github.com/4yuying/muse-work-skills#work-pack-planning-files--safe-browsing) (`v0.1.1`) |
+| **Learn Pack（学習ガイド・出題設計・SVG カード）** | [`muse-work-skills` (Learn Pack)](https://github.com/4yuying/muse-work-skills#learn-pack-tutoring-exams--visual-cards) (`v0.1.1`) |
+| **20 問 Before / After セルフ診断** | [`muse-partner-eval`](https://github.com/4yuying/muse-partner-eval) (`v0.1.0`) |
 
 ---
 
-## 安全なインストール手順（`v0.1.1`）
+## 安全なインストール手順（`v0.2.0`）
 
 スクリプトは自動実行されません（[`ecosystem-manifest.json`](./ecosystem-manifest.json) 参照）。
 
 1. **読み取り専用で確認 & dry-run**:
    ```bash
-   git clone --branch v0.1.1 --depth 1 https://github.com/4yuying/muse-partner-hub.git
+   git clone --branch v0.2.0 --depth 1 https://github.com/4yuying/muse-partner-hub.git
    node muse-partner-hub/scripts/install-dry-run.mjs
    ```
    `--module dmae-memory` で単一モジュールのみ確認できます（ファイル書き込みなし）。

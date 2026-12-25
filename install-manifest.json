@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "module": "muse-partner-hub",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "autoExecuteScripts": false,
   "skills": [],
   "modifiedFiles": [],

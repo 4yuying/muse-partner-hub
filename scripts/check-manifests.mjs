@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * check-manifests — Verifies consistency between ecosystem-manifest.json,
- * each sibling repo's install-manifest.json, and actual files on disk.
+ * each sibling repo's install-manifest.json (per-module semantic versions), and files on disk.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -50,14 +50,15 @@ for (const mod of eco.modules) {
   if (modManifest.module !== mod.name) {
     fail(`${mod.name}: install-manifest module "${modManifest.module}" !== "${mod.name}"`);
   }
-  if (modManifest.version !== eco.version || `v${modManifest.version}` !== mod.tag) {
-    fail(`${mod.name}: version mismatch (install-manifest=${modManifest.version}, ecosystem=${eco.version}, tag=${mod.tag})`);
+  const expectedVer = mod.version || eco.version;
+  if (modManifest.version !== expectedVer || `v${modManifest.version}` !== mod.tag) {
+    fail(`${mod.name}: version mismatch (install-manifest=${modManifest.version}, ecosystem module=${expectedVer}, tag=${mod.tag})`);
   }
   if (modManifest.autoExecuteScripts !== false) {
     fail(`${mod.name}: install-manifest autoExecuteScripts must be false`);
   }
 
-  // Skills consistency (ecosystem vs module manifest vs disk)
+  // Skills consistency
   const ecoSkills = new Set(mod.skills.map((s) => s.source));
   const modSkills = new Set((modManifest.skills || []).map((s) => s.source));
   for (const s of ecoSkills) {
@@ -68,7 +69,7 @@ for (const mod of eco.modules) {
     if (!ecoSkills.has(s)) fail(`${mod.name}: skill "${s}" in install-manifest missing from ecosystem-manifest`);
   }
 
-  // Scripts consistency (ecosystem vs module manifest vs disk)
+  // Scripts consistency
   const ecoScripts = new Set(mod.scripts || []);
   const modScripts = new Set((modManifest.scripts || []).map((s) => s.path));
   for (const s of ecoScripts) {
@@ -79,7 +80,7 @@ for (const mod of eco.modules) {
     if (!ecoScripts.has(s)) fail(`${mod.name}: script "${s}" in install-manifest missing from ecosystem-manifest`);
   }
 
-  // Templates existence check (skip range patterns like " .. " and descriptive text)
+  // Templates existence check
   for (const t of mod.templates || []) {
     if (t.source.includes(" .. ") || t.source.includes(" output")) continue;
     if (!fs.existsSync(path.join(modDir, t.source))) {

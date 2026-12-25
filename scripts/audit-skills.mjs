@@ -15,6 +15,7 @@ const REPOS = [
   "muse-card-converter",
   "muse-rituals",
   "muse-work-skills",
+  "muse-partner-eval",
   "muse-partner-hub",
 ];
 

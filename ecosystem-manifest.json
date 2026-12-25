@@ -1,19 +1,21 @@
 {
   "schemaVersion": "1.0.0",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "autoExecuteScripts": false,
   "modules": [
     {
       "name": "dmae-memory",
       "repo": "https://github.com/4yuying/dmae-memory",
-      "tag": "v0.1.1",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "category": "core",
       "skills": [
         { "name": "dmae-memory", "source": "skills/dmae-memory/SKILL.md", "target": "~/workspace/custom-skills/dmae-memory/SKILL.md", "required": true },
         { "name": "open-loops", "source": "skills/open-loops/SKILL.md", "target": "~/workspace/custom-skills/open-loops/SKILL.md", "required": false },
         { "name": "facts-review", "source": "skills/facts-review/SKILL.md", "target": "~/workspace/custom-skills/facts-review/SKILL.md", "required": false },
         { "name": "migrate-memory", "source": "skills/migrate-memory/SKILL.md", "target": "~/workspace/custom-skills/migrate-memory/SKILL.md", "required": false },
-        { "name": "context-compaction", "source": "skills/context-compaction/SKILL.md", "target": "~/workspace/custom-skills/context-compaction/SKILL.md", "required": false }
+        { "name": "context-compaction", "source": "skills/context-compaction/SKILL.md", "target": "~/workspace/custom-skills/context-compaction/SKILL.md", "required": false },
+        { "name": "memory-reflect", "source": "skills/memory-reflect/SKILL.md", "target": "~/workspace/custom-skills/memory-reflect/SKILL.md", "required": false }
       ],
       "templates": [
         { "source": "templates/MEMORY.lite.md", "target": "MEMORY.md", "action": "pick-one", "note": "Choose ONE: Lite (starter) OR Full — do NOT merge both" },
@@ -24,7 +26,8 @@
     {
       "name": "muse-soul-kit",
       "repo": "https://github.com/4yuying/muse-soul-kit",
-      "tag": "v0.1.1",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "category": "core",
       "skills": [
         { "name": "role-builder", "source": "skills/role-builder/SKILL.md", "target": "~/workspace/custom-skills/role-builder/SKILL.md", "required": false },
@@ -34,6 +37,7 @@
       "templates": [
         { "source": "templates/SOUL.template.md", "target": "SOUL.md", "action": "merge-with-backup" },
         { "source": "templates/TONE_RULES.md", "target": "SOUL.md", "action": "append-bottom" },
+        { "source": "templates/VOICE_CALIBRATION.md", "target": "SOUL.md", "action": "optional-merge" },
         { "source": "templates/MODES.md", "target": "SOUL.md", "action": "optional-merge" },
         { "source": "templates/VOICE_STYLE.md", "target": "SOUL.md", "action": "optional-merge" },
         { "source": "styles/01_default.md .. 05_sweet.md", "target": "SOUL.md", "action": "pick-one" }
@@ -43,7 +47,8 @@
     {
       "name": "muse-rituals",
       "repo": "https://github.com/4yuying/muse-rituals",
-      "tag": "v0.1.1",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "category": "optional",
       "skills": [
         { "name": "daily-rituals", "source": "skills/daily-rituals/SKILL.md", "target": "~/workspace/custom-skills/daily-rituals/SKILL.md", "required": false },
@@ -52,13 +57,15 @@
       ],
       "templates": [
         { "source": "templates/PROACTIVE_POLICY.md", "target": "SOUL.md", "action": "optional-merge" },
-        { "source": "templates/SOCIAL_SILENCE.md", "target": "SOUL.md", "action": "optional-merge" }
+        { "source": "templates/SOCIAL_SILENCE.md", "target": "SOUL.md", "action": "optional-merge" },
+        { "source": "templates/ATTENTION_GATE.md", "target": "SOUL.md", "action": "optional-merge" }
       ],
       "scripts": ["helpers/event-claim.mjs"]
     },
     {
       "name": "muse-card-converter",
       "repo": "https://github.com/4yuying/muse-card-converter",
+      "version": "0.1.1",
       "tag": "v0.1.1",
       "category": "optional",
       "skills": [],
@@ -70,6 +77,7 @@
     {
       "name": "muse-work-skills",
       "repo": "https://github.com/4yuying/muse-work-skills",
+      "version": "0.1.1",
       "tag": "v0.1.1",
       "category": "optional",
       "skills": [
@@ -82,6 +90,18 @@
       ],
       "templates": [],
       "scripts": []
+    },
+    {
+      "name": "muse-partner-eval",
+      "repo": "https://github.com/4yuying/muse-partner-eval",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "category": "optional",
+      "skills": [],
+      "templates": [
+        { "source": "evals/partner-eval-20.md", "target": "read-only self-audit", "action": "manual-run" }
+      ],
+      "scripts": ["scripts/score-eval.mjs"]
     }
   ]
 }
