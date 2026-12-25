@@ -52,9 +52,6 @@ node scripts/audit-skills.mjs
 node scripts/check-manifests.mjs
 ```
 
-## 関連オープンソースプロジェクト
-[`README.md`](./README.md#related-open-source-projects) の一覧をご参照ください（各リポジトリのライセンスに従います）。
-
 ## 免責事項
 本プロジェクトは非公式であり、Meta とは提携・承認・サポート関係にありません。Muse は Meta の製品です。
 
