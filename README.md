@@ -38,7 +38,7 @@ Please clone https://github.com/4yuying/dmae-memory (or pull if already cloned),
 
 ---
 
-## Ecosystem Picks（團隊全棧 AI Partner 生態地圖）
+## Related Open-Source Projects（推薦搭配開源專案）
 
 > External links remain under each repository's own license (`MIT` or `Apache-2.0`).
 
